@@ -7,15 +7,58 @@ In this lab, we used Matplotlib for example plots and images and the code we nee
 
 
 *Reading in and Plotting Data
+Using wget, we can download datasets from anywhere online using a URL, with np.loadtxt, we can read the data and use it in Python
+```python
+!wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
+!ls
+
+star_data = np.loadtxt('stars.txt')
+temp = star_data[:,0]
+mag = star_data[:,1]
+
+plt.figure(figsize=(7,6))
+
+plt.plot(temp,mag,'b*',alpha=.2)
+plt.xlim(0,13000)
+plt.ylim(-5,20)
+
+ax = plt.gca()
+ax.invert_xaxis()
+ax.invert_yaxis()
+
+plt.xlabel("Magnitude")
+plt.ylabel("Temperature")
+
+plt.text(10000,10,"White Dwarfs")
+plt.text(5000,0,"Giants")
+```
 
 
 *Polar Plots
+Polar plots are circular plots that can be especially useful with data relating to the unit circle, degrees, or radians.
+```python
+r = np.linspace(0,2,200)
+theta = 2*r*(np.pi)
+
+fig, ax = plt.subplots(subplot_kw={'projection': 'polar'})
+ax.plot(theta, r)
+ax.set_rmax(2)
+ax.set_rticks([0.5, 1, 1.5, 2])  # Less radial ticks
+ax.set_rlabel_position(-22.5)  # Move radial labels away from plotted line
+ax.grid(True)
+
+ax.set_title("A line plot on a polar axis", va='bottom')
+plt.show()
+```
 
 
 *Image Display
-
+With the wget function, we can take URLs from existing websites and import the images using the plt.imshow and image.imread commands.
 ```python
+!wget https://cdn.britannica.com/55/117255-050-B945DCA5/Cathedral-Siena-Italy.jpg
 
+secondimage = image.imread("Cathedral-Siena-Italy.jpg")
+plt.imshow(secondimage)
 ```
 
 
