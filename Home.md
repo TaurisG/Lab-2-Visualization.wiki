@@ -1,12 +1,12 @@
-**Goal
+* Goal
 This lab aims to learn how to import data into Python and use it to create plots. We also learned how to use visualization functions which will become more important later in the semester.
 
-**Overview
+* Overview
 In this lab, we used Matplotlib for example plots and images and the code we need to create them. Throughout the lab, we frequently use wget to download and np.loadtxt to read the datasets. We learn how to create Polar plots, display images, fit straight lines to data sets, create multipanel plots, and 3D projections.
 
 
 
-*Reading in and Plotting Data
+** Reading in and Plotting Data
 Using wget, we can download datasets from anywhere online using a URL, with np.loadtxt, we can read the data and use it in Python
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
@@ -34,7 +34,7 @@ plt.text(5000,0,"Giants")
 ```
 
 
-*Polar Plots
+** Polar Plots
 Polar plots are circular plots that can be especially useful with data relating to the unit circle, degrees, or radians.
 ```python
 r = np.linspace(0,2,200)
@@ -52,7 +52,7 @@ plt.show()
 ```
 
 
-*Image Display
+** Image Display
 With the wget function, we can take URLs from existing websites and import the images using the plt.imshow and image.imread commands.
 ```python
 !wget https://cdn.britannica.com/55/117255-050-B945DCA5/Cathedral-Siena-Italy.jpg
@@ -62,7 +62,7 @@ plt.imshow(secondimage)
 ```
 
 
-*Straight Line
+** Straight Line
 After reading the millikan.txt data file we can use the data to create a line of best fit using the polyval and polyfit functions.
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/millikan.txt
@@ -81,7 +81,7 @@ plt.plot(xline,yline,'ro')
 ```
 
 
-*Histogram
+** Histogram
 Histograms are useful for demonstrating the distribution of values. Here we learn how to add vertical lines to plots, in this case, using it to show the average of the data.
 ```python
 plt.figure(figsize=(8,6))
@@ -94,7 +94,7 @@ print("the STD = {:.2f}".format(np.std(gauss_values)))
 plt.axvline(x = np.average(gauss_values),c='k',linestyle = '--',zorder=1000)
 ```
 
-*Multipanel Plot
+** Multipanel Plot
 In situations where multiple plots are required, using multi-panel plots is recommended. Multi-panel plots can have any number of rows and columns full of plots with separate arrays of data, saving space and keeping relevant graphs together.
 ```python
 t = np.linspace(0,2*np.pi,100)
@@ -123,7 +123,7 @@ plt.plot(t,c,'go',markersize = 2)
 ```
 
 
-* 3D Plots
+** 3D Plots
 3D plots are useful when a third variable might be present, time, in this case.
 ```python
 fig = plt.figure()
