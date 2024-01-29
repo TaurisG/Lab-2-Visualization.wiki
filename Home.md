@@ -14,12 +14,20 @@ In this lab, we used Matplotlib for example plots and images and the code we nee
 
 *Image Display
 
+```python
+
+```
+
 
 *Straight Line
-After reading the millikan.txt data file we can use the data to create a line of best fit using the polyval and polyfit functions. 
+After reading the millikan.txt data file we can use the data to create a line of best fit using the polyval and polyfit functions.
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/millikan.txt
+!ls
 
+S = np.loadtxt('millikan.txt')
+x = S[:,0]
+y = S[:,1]
 
 c = np.polyfit(x,y,1)
 xline = np.linspace(x[0],x[-1],100)
@@ -28,6 +36,7 @@ yline = np.polyval(c,xline)
 plt.figure()
 plt.plot(xline,yline,'ro')
 ```
+
 
 *Histogram
 Histograms are useful for demonstrating the distribution of values. Here we learn how to add vertical lines to plots, in this case, using it to show the average of the data.
